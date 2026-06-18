@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ngo'Data Baringo</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <!-- Leaflet Maps CSS Engine -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Leaflet Maps Script Library -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1 id="welcome-title">Ngo'Data Baringo</h1>
+        <p id="slogan">Listening to communities. Supporting better decisions.</p>
+        
+        <div class="language-switcher">
+            <select id="language">
+                <option value="en">English</option>
+                <option value="sw">Kiswahili</option>
+            </select>
+        </div>
+    </header>
+
+    <section class="welcome">
+        <p id="welcome-text1">Use this platform to report drought, water shortages, conflicts, and rainfall updates in your area.</p>
+        <p id="welcome-text2">Your reports help local leaders understand community needs and respond appropriately.</p>
+        <p id="success-message"></p>
+    </section>
+
+    <!-- MAP UTILITIES GRID & QUICK MAP FILTERS -->
+    <section class="map-section">
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all" id="filter-all">All Reports</button>
+            <button class="filter-btn" data-filter="Water Shortage" id="filter-water">Water</button>
+            <button class="filter-btn" data-filter="Drought" id="filter-drought">Drought</button>
+            <button class="filter-btn" data-filter="Conflict" id="filter-conflict">Conflicts</button>
+            <button class="filter-btn" data-filter="Rainfall Update" id="filter-rain">Rainfall</button>
+        </div>
+        <div id="map"></div>
+    </section>
+
+    <!-- LIVE COMMUNITY FEED -->
+    <section class="feed-section">
+        <h3 id="feed-heading">Latest Community Updates</h3>
+        <div id="recent-reports-feed">
+            <!-- Dynamic reports append in this box container context -->
+        </div>
+    </section>
+
+    <section class="buttons">
+        <div class="card">
+            <h2>⚔️</h2>
+            <h3 id="conflict-title">Conflict</h3>
+            <p id="conflict-text">Report conflicts affecting your community.</p>
+        </div>
+        <div class="card">
+            <h2>💧</h2>
+            <h3 id="water-title">Water Shortage</h3>
+            <p id="water-text">Tell us about water problems in your area.</p>
+        </div>
+        <div class="card">
+            <h2>☀️</h2>
+            <h3 id="drought-title">Drought</h3>
+            <p id="drought-text">Report drought effects affecting livelihoods.</p>
+        </div>
+        <div class="card">
+            <h2>☁️</h2>
+            <h3 id="rain-title">Rainfall</h3>
+            <p id="rain-text">Share rainfall updates from your location.</p>
+        </div>
+    </section>
+
+    <section class="report">
+        <h2 id="form-title">Submit a Report</h2>
+        <form id="reportForm">
+            <label id="incident-label">What happened?</label>
+            <select id="incident-type">
+                <option value="Water Shortage">Water Shortage</option>
+                <option value="Drought">Drought</option>
+                <option value="Conflict">Conflict</option>
+                <option value="Rainfall Update">Rainfall Update</option>
+            </select>
+
+            <!-- AUTOMATED EMERGENCY ALERT LAYOUT WRAPPER -->
+            <div id="emergency-contact-box" style="display: none;">
+                <p id="emergency-title"></p>
+                <p id="emergency-details"></p>
+            </div>
+
+            <label id="location-label">Where did it happen?</label>
+            <input type="text" id="location-input" placeholder="Village or Sub-county" required>
+
+            <!-- PHOTO UPLOAD ELEMENT FIELD -->
+            <label id="photo-label">Attach Verification Image (Optional)</label>
+            <input type="file" id="photo-input" accept="image/*">
+
+            <label id="details-label">Tell us more</label>
+            <textarea id="details-input" rows="5" placeholder="Briefly describe the situation" required></textarea>
+
+            <button type="submit" id="submit-button">Send Report</button>
+        </form>
+    </section>
+
+    <footer>
+        <h3 id="about-title">About Ngo'Data</h3>
+        <p id="contact-title">Contact Us</p>
+    </footer>
+
+    <!-- Back to Top Float Control Element -->
+    <button id="backToTop" title="Go to top">⬆️</button>
+
+    <script src="script.js"></script>
+</body>
+</html>
